@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kian Dave Borja | Student Profile</title>
 
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <style>
 * {
     margin: 0;
@@ -32,6 +35,12 @@ body {
     box-shadow: 0 20px 50px rgba(0,0,0,0.6);
 }
 
+/* Profile Image Wrapper */
+.profile-img-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
 /* Profile Image */
 .profile-img {
     width: 135px;
@@ -39,7 +48,26 @@ body {
     border-radius: 50%;
     border: 4px solid #4da3ff;
     object-fit: cover;
+    margin-bottom: 10px;
+}
+
+/* Status Dot */
+.status-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 15px;
+    right: 10px;
+    border: 3px solid #0f1c2e;
+    background: gray;
+}
+
+/* Status Text */
+.status-text {
+    font-size: 13px;
     margin-bottom: 15px;
+    color: #bcd6ff;
 }
 
 /* Name & Role */
@@ -92,14 +120,15 @@ body {
 }
 
 .social-btn {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 2px solid #4da3ff;
     color: #4da3ff;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 18px;
     transition: all 0.3s ease;
     text-decoration: none;
 }
@@ -108,6 +137,15 @@ body {
     background: #4da3ff;
     color: #0f1c2e;
 }
+
+/* Online / Offline Colors */
+.online {
+    background: #00ff6a;
+}
+
+.offline {
+    background: #ff4d4d;
+}
 </style>
 </head>
 
@@ -115,8 +153,13 @@ body {
 
 <div class="profile-card">
 
-    <!-- CHANGE IMAGE IF YOU WANT -->
-    <img src="https://via.placeholder.com/150" alt="Kian Dave Borja" class="profile-img">
+    <!-- PROFILE IMAGE + STATUS -->
+    <div class="profile-img-wrapper">
+        <img src="images/profile.jpg" alt="Kian Dave Borja" class="profile-img">
+        <span id="statusDot" class="status-dot"></span>
+    </div>
+
+    <div id="statusText" class="status-text">Checking status...</div>
 
     <div class="profile-name">Kian Dave Borja</div>
     <div class="profile-role">BSIT Student</div>
@@ -125,42 +168,56 @@ body {
         <div class="info-label">Course</div>
         <div class="info-value">Bachelor of Science in Information Technology</div>
     </div>
-
-    <div class="info-group">
-        <div class="info-label">Year Level</div>
-        <div class="info-value">3rd Year</div>
-    </div>
-
     <div class="info-group">
         <div class="info-label">School</div>
         <div class="info-value">ACLC of Mandaue</div>
     </div>
 
     <div class="info-group">
-        <div class="info-label">Email</div>
-        <div class="info-value">kiandaveborja9@gmail.com</div>
-    </div>
-
-    <div class="info-group">
         <div class="info-label">About Me</div>
         <div class="about-text">
-            <div class="about-text">
-                I am a Bachelor of Science in Information Technology student who takes pride in my
-                dedication to learning and self-improvement. I continuously develop my skills in
-                web development using HTML, CSS, and PHP, with the goal of becoming a competent and
-                reliable IT professional.
-            </div>
-            
+            I am a Bachelor of Science in Information Technology student who takes pride in my
+            dedication to learning and self-improvement. I continuously develop my skills in
+            web development using HTML, CSS, and PHP, with the goal of becoming a competent and
+            reliable IT professional.
         </div>
     </div>
 
+    <!-- SOCIAL MEDIA -->
     <div class="social-links">
-        <a href="#" class="social-btn" title="Facebook">F</a>
-        <a href="mailto:kiandaveborja@email.com" class="social-btn" title="Email">@</a>
-        <a href="#" class="social-btn" title="GitHub">GH</a>
+        <a href="https://facebook.com/KianDaveBorja" target="_blank" class="social-btn" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://instagram.com/_kiandve" target="_blank" class="social-btn" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
     </div>
 
 </div>
 
+<!-- STATUS SCRIPT -->
+<script>
+function updateStatus() {
+    const dot = document.getElementById("statusDot");
+    const text = document.getElementById("statusText");
+
+    if (navigator.onLine) {
+        dot.classList.remove("offline");
+        dot.classList.add("online");
+        text.textContent = "Online";
+    } else {
+        dot.classList.remove("online");
+        dot.classList.add("offline");
+        text.textContent = "Offline";
+    }
+}
+
+window.addEventListener("load", updateStatus);
+window.addEventListener("online", updateStatus);
+window.addEventListener("offline", updateStatus);
+</script>
+
 </body>
 </html>
+
